@@ -38,7 +38,7 @@ export default function HomePage({ onOpenBooking, onBookWithHotel }) {
                 as="h1"
                 per="word"
                 preset="fade-in-blur"
-                className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight tracking-tight text-white"
+                className="font-display text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight tracking-tight text-white"
               >
                 Experience the Sacred Rama Setu by Boat & Maha Aarati
               </TextEffect>
@@ -54,17 +54,17 @@ export default function HomePage({ onOpenBooking, onBookWithHotel }) {
               </TextEffect>
 
               <InView delay={0.3} y={14}>
-                <div className="flex flex-wrap items-center gap-3 pt-2">
+                <div className="flex flex-col sm:flex-row sm:items-center gap-3 pt-2">
                   <button
                     onClick={() => onOpenBooking('Ram Setu Boating Tour')}
-                    className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#E07A16] to-amber-500 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-amber-900/30 hover:from-[#c9680e] hover:to-amber-600 transition-all cursor-pointer"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#E07A16] to-amber-500 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-amber-900/30 hover:from-[#c9680e] hover:to-amber-600 transition-all cursor-pointer"
                   >
                     Book Ram Setu Tour
                     <ArrowRight className="h-4 w-4" />
                   </button>
                   <Link
                     to="/tours"
-                    className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-xs hover:bg-white/20 transition-all"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full border border-white/30 bg-white/10 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-xs hover:bg-white/20 transition-all"
                   >
                     Open Tours Page
                   </Link>
@@ -104,28 +104,28 @@ export default function HomePage({ onOpenBooking, onBookWithHotel }) {
                   </div>
 
                   {/* Parent Company Attribution */}
-                  <div className="flex items-center justify-between gap-3 rounded-2xl bg-[#071931]/90 p-3.5 border border-amber-400/30">
-                    <div className="flex items-center gap-3">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl bg-[#071931]/90 p-3.5 border border-amber-400/30">
+                    <div className="flex items-center gap-3 min-w-0">
                       <img
                         src="/images/sky-tourism-logo.jpeg"
                         alt="Sky Tourism Private Limited"
                         className="h-11 w-11 rounded-xl object-contain bg-white p-1 shrink-0"
                       />
-                      <div>
+                      <div className="min-w-0">
                         <p className="text-[10px] font-bold uppercase tracking-wider text-amber-300">
                           Parent Company
                         </p>
-                        <p className="text-sm font-extrabold text-white">
+                        <p className="text-sm font-extrabold text-white truncate">
                           {COMPANY_INFO.poweredBy}
                         </p>
-                        <p className="text-[11px] text-slate-300">
+                        <p className="text-[11px] text-slate-300 truncate">
                           {COMPANY_INFO.directorName} • {COMPANY_INFO.indiaPhone}
                         </p>
                       </div>
                     </div>
                     <button
                       onClick={() => onOpenBooking('Ram Setu Boating Tour')}
-                      className="shrink-0 rounded-xl bg-amber-500 px-3.5 py-2 text-xs font-bold text-slate-950 hover:bg-amber-400 transition-colors cursor-pointer"
+                      className="w-full sm:w-auto shrink-0 rounded-xl bg-amber-500 px-4 py-2.5 text-xs font-bold text-slate-950 hover:bg-amber-400 transition-colors cursor-pointer"
                     >
                       Reserve
                     </button>

@@ -39,7 +39,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <ScrollToTop />
-      <div className="min-h-screen flex flex-col bg-[#FAF7F2]">
+      <div className="min-h-screen flex flex-col bg-[#FAF7F2] overflow-x-hidden">
         <Navbar onOpenBooking={handleOpenBooking} />
         <main className="flex-1">
           <Routes>

@@ -39,12 +39,12 @@ export default function ItineraryPage({ onOpenBooking }) {
             <AnimatedGroup
               preset="slide"
               stagger={0.06}
-              className="mt-8 relative space-y-4 before:absolute before:left-[19px] before:top-3 before:bottom-3 before:w-0.5 before:bg-amber-200"
+              className="mt-8 relative space-y-4 before:absolute before:left-[15px] sm:before:left-[19px] before:top-3 before:bottom-3 before:w-0.5 before:bg-amber-200"
             >
               {ONE_DAY_ITINERARY.map((step) => (
-                <div key={step.time} className="relative pl-12">
+                <div key={step.time} className="relative pl-10 sm:pl-12">
                   <div
-                    className={`absolute left-2.5 top-2.5 h-4 w-4 rounded-full border-2 ${
+                    className={`absolute left-1.5 sm:left-2.5 top-2.5 h-4 w-4 rounded-full border-2 ${
                       step.featured
                         ? 'bg-[#E07A16] border-amber-200 ring-4 ring-amber-100'
                         : 'bg-white border-[#0B2545]'

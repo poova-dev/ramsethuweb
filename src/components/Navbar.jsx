@@ -49,22 +49,22 @@ export default function Navbar({ onOpenBooking }) {
       {/* Main Nav */}
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 items-center justify-between gap-4">
-          <Link to="/" className="flex items-center gap-3 shrink-0">
+          <Link to="/" className="flex items-center gap-2.5 sm:gap-3 min-w-0">
             <img
               src="/images/ram-setu-hero.jpeg"
               alt="Ramsetu.lk Official Logo"
-              className="h-11 w-16 rounded-xl object-cover border border-amber-300/70 shadow-xs"
+              className="h-9 w-12 sm:h-11 sm:w-16 rounded-xl object-cover border border-amber-300/70 shadow-xs shrink-0"
             />
-            <div>
+            <div className="min-w-0">
               <div className="flex items-center gap-1.5">
-                <span className="font-display text-2xl font-bold tracking-tight text-[#0B2545]">
+                <span className="font-display text-xl sm:text-2xl font-bold tracking-tight text-[#0B2545] truncate">
                   Ramsetu.lk
                 </span>
                 <span className="hidden sm:inline-flex items-center rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-amber-800">
                   Talaimannar
                 </span>
               </div>
-              <p className="text-[11px] font-medium text-slate-500 -mt-1">
+              <p className="text-[10px] sm:text-[11px] font-medium text-slate-500 -mt-1 truncate">
                 Powered by {COMPANY_INFO.poweredBy}
               </p>
             </div>
@@ -127,7 +127,7 @@ export default function Navbar({ onOpenBooking }) {
               end={item.to === '/'}
               onClick={() => setMobileOpen(false)}
               className={({ isActive }) =>
-                `block rounded-lg px-3 py-2 text-sm font-semibold ${
+                `block rounded-xl px-3.5 py-3 text-sm font-semibold ${
                   isActive
                     ? 'bg-amber-50 text-[#E07A16]'
                     : 'text-slate-700 hover:bg-amber-50 hover:text-[#E07A16]'

@@ -113,7 +113,7 @@ export default function ToursPage({ onOpenBooking }) {
           >
             <button
               onClick={() => setFlyerModal(null)}
-              className="absolute -top-3 -right-3 rounded-full bg-white p-2 text-slate-800 shadow-lg hover:bg-slate-100 cursor-pointer"
+              className="absolute top-3 right-3 z-10 rounded-full bg-white/95 p-2.5 text-slate-800 shadow-lg hover:bg-slate-100 cursor-pointer"
               aria-label="Close flyer"
             >
               <X className="h-5 w-5" />
