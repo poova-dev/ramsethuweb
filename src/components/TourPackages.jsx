@@ -1,0 +1,116 @@
+import { useState } from 'react';
+import { CheckCircle2, Clock, Eye, ArrowRight, X } from 'lucide-react';
+import { TOUR_PACKAGES } from '../data/ramsetuData';
+
+export default function TourPackages({ onOpenBooking }) {
+  const [flyerModal, setFlyerModal] = useState(null);
+
+  return (
+    <section id="tours" className="py-16 sm:py-20 bg-[#FAF7F2]">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="text-center max-w-3xl mx-auto mb-12">
+          <span className="inline-block rounded-full bg-amber-100 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-amber-800">
+            Curated Spiritual &amp; Coastal Experiences
+          </span>
+          <h2 className="mt-3 font-display text-3xl sm:text-5xl font-bold text-[#0B2545]">
+            Ram Setu Signature Tour Packages
+          </h2>
+          <p className="mt-3 text-slate-600 text-sm sm:text-base">
+            Every package is operated directly by Sky Tourism Private Limited with local Talaimannar boat operators, wildlife permits, and devotional Aarati arrangements.
+          </p>
+        </div>
+
+        <div className="grid md:grid-cols-3 gap-8">
+          {TOUR_PACKAGES.map((pkg) => (
+            <div
+              key={pkg.id}
+              className="group flex flex-col overflow-hidden rounded-3xl border border-amber-200/70 bg-white shadow-sm hover:shadow-xl transition-all duration-300"
+            >
+              <div className="relative h-64 overflow-hidden bg-slate-100">
+                <img
+                  src={pkg.image}
+                  alt={pkg.title}
+                  className="h-full w-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent" />
+                <span className="absolute top-4 left-4 rounded-full bg-amber-500 px-3 py-1 text-xs font-bold text-slate-950 shadow-sm">
+                  {pkg.badge}
+                </span>
+                <button
+                  onClick={() => setFlyerModal(pkg)}
+                  className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-white/90 px-3 py-1.5 text-xs font-bold text-[#0B2545] hover:bg-white transition-colors cursor-pointer"
+                >
+                  <Eye className="h-3.5 w-3.5" />
+                  View Official Flyer
+                </button>
+              </div>
+
+              <div className="flex flex-1 flex-col p-6">
+                <div className="flex items-center gap-1.5 text-xs font-semibold text-amber-700">
+                  <Clock className="h-3.5 w-3.5" />
+                  {pkg.duration}
+                </div>
+                <h3 className="mt-1.5 font-display text-2xl font-bold text-[#0B2545]">
+                  {pkg.title}
+                </h3>
+                <p className="text-xs text-slate-500">{pkg.subtitle}</p>
+
+                <div className="mt-4 rounded-2xl bg-amber-50/80 border border-amber-200/70 p-3.5">
+                  <div className="text-xl font-extrabold text-[#0B2545]">{pkg.priceMain}</div>
+                  <div className="text-xs text-slate-600 mt-0.5">{pkg.priceNote}</div>
+                  <div className="mt-2 pt-2 border-t border-amber-200/60 text-xs font-bold text-amber-900">
+                    {pkg.groupPrice}
+                  </div>
+                  <div className="text-[11px] text-slate-500">{pkg.groupNote}</div>
+                </div>
+
+                <ul className="mt-5 space-y-2.5 flex-1">
+                  {pkg.highlights.map((h) => (
+                    <li key={h} className="flex items-start gap-2 text-sm text-slate-700">
+                      <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600 mt-0.5" />
+                      <span>{h}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <button
+                  onClick={() => onOpenBooking(pkg.title)}
+                  className="mt-6 w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#0B2545] px-4 py-3 text-sm font-bold text-white hover:bg-[#133866] transition-colors cursor-pointer"
+                >
+                  Book {pkg.title}
+                  <ArrowRight className="h-4 w-4" />
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Flyer Lightbox Modal */}
+      {flyerModal && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 p-4 backdrop-blur-xs"
+          onClick={() => setFlyerModal(null)}
+        >
+          <div
+            className="relative max-w-2xl w-full rounded-2xl bg-white p-3 shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              onClick={() => setFlyerModal(null)}
+              className="absolute -top-3 -right-3 rounded-full bg-white p-2 text-slate-800 shadow-lg hover:bg-slate-100 cursor-pointer"
+              aria-label="Close flyer"
+            >
+              <X className="h-5 w-5" />
+            </button>
+            <img
+              src={flyerModal.image}
+              alt={flyerModal.title}
+              className="w-full max-h-[82vh] object-contain rounded-xl"
+            />
+          </div>
+        </div>
+      )}
+    </section>
+  );
+}
