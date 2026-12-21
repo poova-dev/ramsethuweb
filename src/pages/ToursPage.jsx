@@ -1,12 +1,15 @@
 import { useState } from 'react';
-import { CheckCircle2, Clock, Eye, ArrowRight, X } from 'lucide-react';
-import { TOUR_PACKAGES } from '../data/ramsetuData';
+import { CheckCircle2, Clock, Eye, ArrowRight, X, Globe2 } from 'lucide-react';
+import { TOUR_PACKAGES, SKY_TOURISM_CATALOG } from '../data/ramsetuData';
 import { TextEffect } from '../components/motion-primitives/TextEffect';
 import { AnimatedGroup } from '../components/motion-primitives/AnimatedGroup';
 import { InView } from '../components/motion-primitives/InView';
 
+const CATALOG_TABS = Object.keys(SKY_TOURISM_CATALOG);
+
 export default function ToursPage({ onOpenBooking }) {
   const [flyerModal, setFlyerModal] = useState(null);
+  const [activeTab, setActiveTab] = useState(CATALOG_TABS[0]);
 
   return (
     <section className="py-14 sm:py-20 bg-[#FAF7F2] min-h-[75vh]">
@@ -100,6 +103,64 @@ export default function ToursPage({ onOpenBooking }) {
             </div>
           ))}
         </AnimatedGroup>
+
+        {/* Full Sky Tourism Catalog from skytourism.in */}
+        <div className="mt-16 rounded-3xl border border-amber-200/80 bg-white p-6 sm:p-8 shadow-sm">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+            <div>
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#E07A16]">
+                <Globe2 className="h-4 w-4" />
+                Sky Tourism Parent Company Catalog (skytourism.in)
+              </span>
+              <h2 className="mt-1 font-display text-2xl sm:text-3xl font-bold text-[#0B2545]">
+                More Sri Lanka, India, International &amp; Helicopter Tours
+              </h2>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {CATALOG_TABS.map((tab) => (
+                <button
+                  key={tab}
+                  onClick={() => setActiveTab(tab)}
+                  className={`rounded-full px-4 py-2 text-xs font-bold transition-all cursor-pointer ${
+                    activeTab === tab
+                      ? 'bg-[#0B2545] text-white shadow-xs'
+                      : 'bg-[#FAF7F2] text-slate-700 border border-slate-200 hover:border-amber-400'
+                  }`}
+                >
+                  {tab}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <AnimatedGroup
+            key={activeTab}
+            preset="scale"
+            stagger={0.04}
+            className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4"
+          >
+            {SKY_TOURISM_CATALOG[activeTab].map((item) => (
+              <div
+                key={item.name}
+                className="flex flex-col justify-between rounded-2xl border border-slate-200/80 bg-[#FAF7F2] p-4 hover:border-amber-400 transition-colors h-full"
+              >
+                <div>
+                  <span className="inline-block rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-bold text-amber-900">
+                    {item.duration}
+                  </span>
+                  <h3 className="mt-2 font-bold text-base text-[#0B2545]">{item.name}</h3>
+                </div>
+                <button
+                  onClick={() => onOpenBooking(`${item.name} (${item.duration})`)}
+                  className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-[#E07A16] hover:underline cursor-pointer"
+                >
+                  Request Itinerary &amp; Quote
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </button>
+              </div>
+            ))}
+          </AnimatedGroup>
+        </div>
       </div>
 
       {flyerModal && (

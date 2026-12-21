@@ -1,5 +1,5 @@
-import { Award, ShieldCheck, Car, MapPin, Phone, Mail, ExternalLink } from 'lucide-react';
-import { COMPANY_INFO, SRI_LANKA_TRAIL_SPOTS } from '../data/ramsetuData';
+import { Award, ShieldCheck, Car, MapPin, Phone, Mail, ExternalLink, Calendar } from 'lucide-react';
+import { COMPANY_INFO, COMPANY_TIMELINE, SRI_LANKA_TRAIL_SPOTS } from '../data/ramsetuData';
 import { TextEffect } from '../components/motion-primitives/TextEffect';
 import { AnimatedGroup } from '../components/motion-primitives/AnimatedGroup';
 import { InView } from '../components/motion-primitives/InView';
@@ -7,7 +7,7 @@ import { InView } from '../components/motion-primitives/InView';
 export default function AboutPage() {
   return (
     <section className="py-14 sm:py-20 bg-[#FAF7F2] min-h-[75vh]">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-14">
         <div className="grid lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-6 space-y-6">
             <InView y={12}>
@@ -43,8 +43,8 @@ export default function AboutPage() {
 
             <AnimatedGroup preset="scale" className="grid grid-cols-2 sm:grid-cols-4 gap-3">
               {[
-                { icon: Award, label: 'Trusted Service' },
-                { icon: ShieldCheck, label: 'Best Price Guarantee' },
+                { icon: Award, label: 'AAI Accredited' },
+                { icon: ShieldCheck, label: 'Safety & Comfort' },
                 { icon: Car, label: 'Own Fleet & Drivers' },
                 { icon: Phone, label: '24/7 Support' },
               ].map((b) => {
@@ -115,6 +115,13 @@ export default function AboutPage() {
                 {COMPANY_INFO.email}
               </a>
               <a
+                href={`mailto:${COMPANY_INFO.bookingEmail}`}
+                className="inline-flex items-center gap-1 text-[#0B2545] hover:text-[#E07A16]"
+              >
+                <Mail className="h-3.5 w-3.5" />
+                {COMPANY_INFO.bookingEmail}
+              </a>
+              <a
                 href={COMPANY_INFO.facebookUrl}
                 target="_blank"
                 rel="noreferrer"
@@ -143,6 +150,42 @@ export default function AboutPage() {
               </div>
             </InView>
           </div>
+        </div>
+
+        {/* Company Timeline from skytourism.in/about-us */}
+        <div className="rounded-3xl bg-white border border-amber-200/80 p-6 sm:p-8 shadow-sm">
+          <div className="text-center max-w-2xl mx-auto mb-8">
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#E07A16]">
+              <Calendar className="h-3.5 w-3.5" />
+              Milestones Since 2014
+            </span>
+            <h2 className="mt-1 font-display text-3xl font-bold text-[#0B2545]">
+              Sky Tourism Company Timeline
+            </h2>
+          </div>
+
+          <AnimatedGroup
+            preset="blur-slide"
+            className="grid sm:grid-cols-2 lg:grid-cols-5 gap-4"
+          >
+            {COMPANY_TIMELINE.map((m) => (
+              <div
+                key={m.date}
+                className="rounded-2xl bg-[#FAF7F2] border border-slate-200/80 p-4 flex flex-col justify-between h-full"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="rounded-full bg-[#0B2545] px-2.5 py-0.5 text-[11px] font-bold text-amber-300">
+                      {m.date}
+                    </span>
+                    <span className="text-[11px] font-bold text-[#E07A16]">{m.location}</span>
+                  </div>
+                  <h3 className="mt-3 font-bold text-sm text-[#0B2545]">{m.title}</h3>
+                  <p className="mt-1.5 text-xs text-slate-600 leading-relaxed">{m.desc}</p>
+                </div>
+              </div>
+            ))}
+          </AnimatedGroup>
         </div>
       </div>
     </section>

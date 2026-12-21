@@ -2,38 +2,74 @@ export const COMPANY_INFO = {
   brandName: 'Ramsetu.lk',
   tagline: 'The Divine Bridge of Indo Lanka',
   poweredBy: 'Sky Tourism Private Limited',
-  motto: 'Travel | Explore | Discover',
+  motto: 'Destinations Beyond Boundaries • Travel | Explore | Discover',
   foundedMadurai: 'November 15, 2014',
   expandedSriLanka: '2017',
   directorName: 'Muthuraja Krishnan',
   indiaPhone: '+91 94443 77980',
+  indiaPhoneAlt: '+91 95007 64580',
   indiaPhoneHref: 'tel:+919444377980',
   sriLankaPhone: '+94 701115556',
+  sriLankaPhoneAlt: '+94 776161274',
   sriLankaPhoneHref: 'tel:+94701115556',
   whatsappSriLanka: 'https://wa.me/94701115556',
   whatsappIndia: 'https://wa.me/919444377980',
   email: 'skytourismm@gmail.com',
+  bookingEmail: 'booking@skytourism.in',
   facebookUrl: 'https://www.facebook.com/skytourismofficial',
   websites: ['www.ramsetu.lk', 'www.skytourism.in'],
   offices: [
     {
       country: 'India Office (Headquarters)',
       address: '2/748, Pasumpon Nagar, Perungudi, Madurai - 625022, Tamil Nadu',
-      phone: '+91 94443 77980',
+      phone: '+91 94443 77980 / +91 95007 64580',
       phoneHref: 'tel:+919444377980',
     },
     {
       country: 'Sri Lanka Office',
-      address: 'Shop No 3, Near Police Canteen, KKS, Jaffna - 40110, Sri Lanka',
-      phone: '+94 701115556',
+      address: 'Shop No 3, KKS Road, Near Police Canteen / SSP Office, Jaffna, Sri Lanka',
+      phone: '+94 701115556 / +94 776161274',
       phoneHref: 'tel:+94701115556',
     },
   ],
   aboutParagraphs: [
-    'Founded in Madurai on November 15, 2014, Sky Tourism Private Limited has grown into a trusted Destination Management Company offering memorable travel experiences across India and Sri Lanka. At SKY TOURISM we put our heart and soul into every trip we plan.',
-    'In 2017, Sky Tourism expanded its services to Sri Lanka and today is proud to be one of the leading specialists in Sri Lanka Ramayana Tours and pilgrimage travel experiences — curating spiritually enriching journeys to Ram Setu (Talaimannar), Seetha Eliya, Kandy, Sigiriya, and cultural landmarks.',
+    'We introduce ourselves as a well-established Destination Management Company (DMC) in Tamil Nadu, founded in Madurai on November 15, 2014 (operating since 2013). At SKY TOURISM we put our heart and soul into every trip we plan — offering Helicopter Tours, India Tours, Sri Lanka Ramayana & Yatra Tours, International Tours, Group Tours, and Honeymoon Tours.',
+    'All our travel arrangements feature latest-model vehicles ensuring safety and comfort at all times, led by meticulously handpicked and trained tour managers. In 2017 we expanded into Sri Lanka, becoming specialists in Ram Setu (Talaimannar) and Ramayana pilgrimage journeys.',
   ],
 };
+
+export const COMPANY_TIMELINE = [
+  {
+    date: 'Nov 2014',
+    location: 'Madurai',
+    title: 'Founded in Madurai',
+    desc: 'Sky Tourism, founded in Madurai on Nov 15th, 2014, offers curated pilgrimage, heritage, and aerial experiences in South India.',
+  },
+  {
+    date: 'Jan 2016',
+    location: 'Delhi',
+    title: 'Opening Branch Office',
+    desc: 'Expanding our reach with a new branch office at Delhi, bringing our travel services closer to North India.',
+  },
+  {
+    date: '2017',
+    location: 'Sri Lanka',
+    title: 'Sri Lanka & Ram Setu Expansion',
+    desc: 'Expanded operations to Jaffna & Talaimannar, specializing in Ram Setu Boating, Maha Aarati, and Sri Lanka Ramayana Tours.',
+  },
+  {
+    date: 'Sept 2020',
+    location: 'Approval',
+    title: 'Airport Authority of India',
+    desc: 'Sky Tourism proudly secured accreditation from the Airport Authority of India, reflecting excellence in aviation & helicopter services.',
+  },
+  {
+    date: 'May 2023',
+    location: 'Mumbai',
+    title: 'Opening Branch Office',
+    desc: 'Expanding our reach with a Mumbai branch office to serve corporate and private travelers across Western India.',
+  },
+];
 
 export const TOUR_PACKAGES = [
   {
@@ -94,6 +130,56 @@ export const TOUR_PACKAGES = [
     ],
   },
 ];
+
+export const SKY_TOURISM_CATALOG = {
+  'Sri Lanka Tours': [
+    { name: 'Northern Mannar & Ram Setu', duration: '2 Nights / 3 Days' },
+    { name: 'Northern Jaffna', duration: '2 Nights / 3 Days' },
+    { name: 'Leisure Escape', duration: '2 Nights / 3 Days' },
+    { name: 'Northern Trinco', duration: '3 Nights / 4 Days' },
+    { name: 'Ramayana Yatra', duration: '5 Nights / 6 Days' },
+    { name: 'Active Explorer Lanka', duration: '7 Nights / 8 Days' },
+    { name: 'Sri Lanka Devotional Yatra', duration: '10 Nights / 11 Days' },
+    { name: 'Capitals & Heritage of Sri Lanka', duration: 'Custom Itinerary' },
+  ],
+  'India Tours': [
+    { name: 'Rameswaram', duration: '3 Nights / 4 Days' },
+    { name: 'Kanyakumari', duration: '3 Nights / 4 Days' },
+    { name: 'Pondicherry', duration: '3 Nights / 4 Days' },
+    { name: 'Coorg', duration: '3 Nights / 4 Days' },
+    { name: 'Thekkady', duration: '3 Nights / 4 Days' },
+    { name: 'Kerala', duration: '5 Nights / 6 Days' },
+    { name: 'Mysore', duration: '4 Nights / 5 Days' },
+    { name: 'Goa', duration: '4 Nights / 5 Days' },
+    { name: 'Andaman', duration: '4 Nights / 5 Days' },
+    { name: 'Taj Mahal', duration: '5 Nights / 6 Days' },
+    { name: 'Kashmir', duration: '5 Nights / 6 Days' },
+    { name: 'Manali', duration: '5 Nights / 6 Days' },
+    { name: 'Darjeeling', duration: '5 Nights / 6 Days' },
+    { name: 'Gangtok', duration: '5 Nights / 6 Days' },
+    { name: 'Gujarat', duration: '5 Nights / 6 Days' },
+  ],
+  'International Tours': [
+    { name: 'Dubai', duration: '3 Nights / 4 Days' },
+    { name: 'Thailand', duration: '3 Nights / 4 Days' },
+    { name: 'Malaysia', duration: '3 Nights / 4 Days' },
+    { name: 'Singapore', duration: '3 Nights / 4 Days' },
+    { name: 'Bhutan', duration: '4 Nights / 5 Days' },
+    { name: 'Indonesia (Bali)', duration: '4 Nights / 5 Days' },
+    { name: 'Cambodia', duration: '5 Nights / 6 Days' },
+    { name: 'Nepal', duration: '6 Nights / 7 Days' },
+    { name: 'London', duration: '7 Nights / 8 Days' },
+    { name: 'Europe', duration: '7 Nights / 8 Days' },
+  ],
+  'Helicopter Tours': [
+    { name: 'Madurai / Rameswaram', duration: 'Aerial Darshan' },
+    { name: 'Rameswaram / Kanyakumari', duration: 'Coastal Heli Tour' },
+    { name: 'Kedarnath / Badrinath', duration: 'Char Dham Heli Yatra' },
+    { name: 'Chennai / Tirupathi', duration: 'Pilgrimage Charter' },
+    { name: 'Chennai / Pondicherry', duration: 'Private Charter' },
+    { name: 'Pondicherry Skydiving', duration: 'Adventure Experience' },
+  ],
+};
 
 export const ONE_DAY_ITINERARY = [
   { time: '7:00 AM', title: 'Arrival at Talaimannar', desc: 'Welcome & tour briefing by Sky Tourism team' },
