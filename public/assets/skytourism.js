@@ -1,0 +1,322 @@
+/* ==========================================================================
+   SkyTourism — Interactive UI Logic
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  // Helper: Toast notification
+  const toastEl = document.getElementById("toast");
+  let toastTimer = null;
+  function showToast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove("show"), 3400);
+  }
+
+  // Mobile Menu
+  const mobileToggle = document.getElementById("mobileToggle");
+  const navLinks = document.getElementById("navLinks");
+  if (mobileToggle && navLinks) {
+    mobileToggle.addEventListener("click", () => {
+      const open = navLinks.classList.toggle("open");
+      mobileToggle.setAttribute("aria-expanded", String(open));
+    });
+    navLinks.querySelectorAll("a").forEach((a) => {
+      a.addEventListener("click", () => {
+        if (window.innerWidth <= 920) navLinks.classList.remove("open");
+      });
+    });
+  }
+
+  // Hero Slider
+  const slides = Array.from(document.querySelectorAll(".hero-slide"));
+  const dots = Array.from(document.querySelectorAll(".hero-dot"));
+  const heroScript = document.getElementById("heroScript");
+  const heroTitle = document.getElementById("heroTitle");
+  let heroIdx = 0;
+  let heroTimer = null;
+
+  function setHeroSlide(idx) {
+    heroIdx = (idx + slides.length) % slides.length;
+    slides.forEach((s, i) => s.classList.toggle("active", i === heroIdx));
+    dots.forEach((d, i) => d.classList.toggle("active", i === heroIdx));
+    const current = slides[heroIdx];
+    if (heroScript && current.dataset.script) {
+      heroScript.textContent = current.dataset.script;
+    }
+    if (heroTitle && current.dataset.title) {
+      heroTitle.innerHTML = current.dataset.title;
+    }
+  }
+
+  function startHeroAuto() {
+    clearInterval(heroTimer);
+    heroTimer = setInterval(() => setHeroSlide(heroIdx + 1), 6000);
+  }
+
+  if (slides.length) {
+    document.getElementById("heroPrev")?.addEventListener("click", () => {
+      setHeroSlide(heroIdx - 1);
+      startHeroAuto();
+    });
+    document.getElementById("heroNext")?.addEventListener("click", () => {
+      setHeroSlide(heroIdx + 1);
+      startHeroAuto();
+    });
+    dots.forEach((d, i) => {
+      d.addEventListener("click", () => {
+        setHeroSlide(i);
+        startHeroAuto();
+      });
+    });
+    startHeroAuto();
+  }
+
+  // Top Destination 3D Coverflow + Filter Pills
+  const cfCards = Array.from(document.querySelectorAll(".coverflow-card"));
+  const filterPills = Array.from(document.querySelectorAll(".filter-pill"));
+  let activeFilter = "all";
+  let cfIndex = 2; // Start centered on 3rd item (Sri Lanka / Maldives vibe)
+
+  function getVisibleCards() {
+    return cfCards.filter(
+      (c) => activeFilter === "all" || c.dataset.cat === activeFilter
+    );
+  }
+
+  function renderCoverflow() {
+    const visible = getVisibleCards();
+    if (!visible.length) return;
+    cfIndex = ((cfIndex % visible.length) + visible.length) % visible.length;
+
+    cfCards.forEach((c) => {
+      c.classList.remove("pos--2", "pos--1", "pos-0", "pos-1", "pos-2", "pos-hidden");
+      c.classList.add("pos-hidden");
+    });
+
+    visible.forEach((card, i) => {
+      let diff = i - cfIndex;
+      const half = Math.floor(visible.length / 2);
+      if (diff > half) diff -= visible.length;
+      if (diff < -half) diff += visible.length;
+
+      card.classList.remove("pos-hidden");
+      if (diff === 0) card.classList.add("pos-0");
+      else if (diff === -1) card.classList.add("pos--1");
+      else if (diff === 1) card.classList.add("pos-1");
+      else if (diff === -2) card.classList.add("pos--2");
+      else if (diff === 2) card.classList.add("pos-2");
+      else card.classList.add("pos-hidden");
+    });
+  }
+
+  if (cfCards.length) {
+    renderCoverflow();
+
+    cfCards.forEach((card) => {
+      card.addEventListener("click", () => {
+        const visible = getVisibleCards();
+        const i = visible.indexOf(card);
+        if (i !== -1 && i !== cfIndex) {
+          cfIndex = i;
+          renderCoverflow();
+        }
+      });
+    });
+
+    document.getElementById("cfPrev")?.addEventListener("click", () => {
+      cfIndex -= 1;
+      renderCoverflow();
+    });
+    document.getElementById("cfNext")?.addEventListener("click", () => {
+      cfIndex += 1;
+      renderCoverflow();
+    });
+
+    filterPills.forEach((pill) => {
+      pill.addEventListener("click", () => {
+        filterPills.forEach((p) => p.classList.remove("active"));
+        pill.classList.add("active");
+        activeFilter = pill.dataset.filter || "all";
+        cfIndex = activeFilter === "all" ? 2 : 0;
+        renderCoverflow();
+      });
+    });
+  }
+
+  // Category pager dots (subtle visual cycle highlight)
+  const catDots = Array.from(document.querySelectorAll(".cat-pager .pager-dot"));
+  const catCards = Array.from(document.querySelectorAll(".arc-track .cat-card"));
+  catDots.forEach((dot, idx) => {
+    dot.addEventListener("click", () => {
+      catDots.forEach((d) => d.classList.remove("active"));
+      dot.classList.add("active");
+      const target = catCards[idx % catCards.length];
+      if (target) {
+        catCards.forEach((c) => (c.style.opacity = "0.78"));
+        target.style.opacity = "1";
+        setTimeout(() => catCards.forEach((c) => (c.style.opacity = "")), 700);
+      }
+    });
+  });
+
+  // Guide Cards active selection
+  const guideCards = Array.from(document.querySelectorAll(".guide-card"));
+  guideCards.forEach((card) => {
+    card.addEventListener("click", () => {
+      guideCards.forEach((c) => c.classList.remove("active"));
+      card.classList.add("active");
+    });
+  });
+
+  // Testimonials active card selection
+  const testiCards = Array.from(document.querySelectorAll(".testi-card"));
+  const testiDots = Array.from(document.querySelectorAll(".testi-pager .pager-dot"));
+  function setTesti(i) {
+    testiCards.forEach((c, idx) => c.classList.toggle("active", idx === i));
+    testiDots.forEach((d, idx) => d.classList.toggle("active", idx === i));
+  }
+  testiCards.forEach((card, i) => card.addEventListener("click", () => setTesti(i)));
+  testiDots.forEach((dot, i) => dot.addEventListener("click", () => setTesti(i)));
+
+  // Search Bar Handler
+  const searchForm = document.getElementById("heroSearchForm");
+  if (searchForm) {
+    searchForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const dest = document.getElementById("searchDest")?.value || "";
+      const type = document.getElementById("searchType")?.value || "";
+      const dur = document.getElementById("searchDur")?.value || "";
+
+      const tourSection = document.getElementById("popular-tours");
+      if (tourSection) {
+        tourSection.scrollIntoView({ behavior: "smooth" });
+      }
+      const label = [dest, type, dur].filter(Boolean).join(" • ");
+      showToast(
+        label
+          ? `Showing curated packages for: ${label}`
+          : "Explore our most popular tours below!"
+      );
+    });
+  }
+
+  // Quick Booking Modal
+  const bookingModal = document.getElementById("bookingModal");
+  const bookTourInput = document.getElementById("bookTour");
+  const bookDurationInput = document.getElementById("bookDuration");
+
+  function openBooking(tourName, duration) {
+    if (bookTourInput && tourName) bookTourInput.value = tourName;
+    if (bookDurationInput && duration) bookDurationInput.value = duration;
+    bookingModal?.classList.add("open");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeBooking() {
+    bookingModal?.classList.remove("open");
+    document.body.style.overflow = "";
+  }
+
+  document.querySelectorAll("[data-open-booking]").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.preventDefault();
+      openBooking(btn.dataset.tour || "Custom Tour Package", btn.dataset.duration || "5 Days");
+    });
+  });
+
+  document.getElementById("closeBooking")?.addEventListener("click", closeBooking);
+  bookingModal?.addEventListener("click", (e) => {
+    if (e.target === bookingModal) closeBooking();
+  });
+
+  document.getElementById("quickBookingForm")?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const name = document.getElementById("bookName")?.value.trim() || "Traveller";
+    const phone = document.getElementById("bookPhone")?.value.trim() || "";
+    const tour = bookTourInput?.value || "Tour Package";
+    const guests = document.getElementById("bookGuests")?.value || "2";
+    const msg = encodeURIComponent(
+      `Hi SkyTourism! I'm ${name}. I'd like to enquire about "${tour}" for ${guests} guests. Phone: ${phone}`
+    );
+    closeBooking();
+    showToast(`Thank you, ${name}! Opening WhatsApp enquiry...`);
+    setTimeout(() => {
+      window.open(`https://wa.me/919444377980?text=${msg}`, "_blank", "noopener");
+    }, 550);
+  });
+
+  // Gallery Lightbox
+  const lightboxModal = document.getElementById("lightboxModal");
+  const lightboxImg = document.getElementById("lightboxImg");
+  document.querySelectorAll(".gallery-tile img").forEach((img) => {
+    img.parentElement.addEventListener("click", () => {
+      if (lightboxImg) lightboxImg.src = img.src;
+      lightboxModal?.classList.add("open");
+      document.body.style.overflow = "hidden";
+    });
+  });
+  document.getElementById("closeLightbox")?.addEventListener("click", () => {
+    lightboxModal?.classList.remove("open");
+    document.body.style.overflow = "";
+  });
+  lightboxModal?.addEventListener("click", (e) => {
+    if (e.target === lightboxModal) {
+      lightboxModal.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+  });
+
+  // Escape key closes modals
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      closeBooking();
+      lightboxModal?.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+  });
+
+  // Newsletter Form
+  document.getElementById("newsletterForm")?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const input = e.target.querySelector("input[type='email']");
+    const email = input?.value.trim();
+    if (!email) return;
+    input.value = "";
+    showToast(`Subscribed ${email} to SkyTourism travel updates!`);
+  });
+
+  // Scroll to top button
+  const scrollBtn = document.getElementById("scrollTop");
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (scrollBtn) scrollBtn.classList.toggle("visible", window.scrollY > 420);
+    },
+    { passive: true }
+  );
+  scrollBtn?.addEventListener("click", () =>
+    window.scrollTo({ top: 0, behavior: "smooth" })
+  );
+
+  // Intersection Observer reveal animations
+  const revealEls = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window && revealEls.length) {
+    const obs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in");
+            obs.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    revealEls.forEach((el) => obs.observe(el));
+  } else {
+    revealEls.forEach((el) => el.classList.add("in"));
+  }
+})();
