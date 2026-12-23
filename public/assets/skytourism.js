@@ -320,3 +320,96 @@
     revealEls.forEach((el) => el.classList.add("in"));
   }
 })();
+
+/* Subpage Interactive Handlers */
+(function () {
+  "use strict";
+
+  const toastEl = document.getElementById("toast");
+  function showToast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    setTimeout(() => toastEl.classList.remove("show"), 3400);
+  }
+
+  // Filterable Gallery Grid
+  const gPills = Array.from(document.querySelectorAll("[data-gallery-filter]"));
+  const gItems = Array.from(document.querySelectorAll(".gallery-grid .gallery-tile"));
+  if (gPills.length && gItems.length) {
+    gPills.forEach((pill) => {
+      pill.addEventListener("click", () => {
+        gPills.forEach((p) => p.classList.remove("active"));
+        pill.classList.add("active");
+        const f = pill.dataset.galleryFilter;
+        gItems.forEach((item) => {
+          const match = f === "all" || item.dataset.cat === f;
+          item.classList.toggle("hidden-item", !match);
+        });
+      });
+    });
+  }
+
+  // Dedicated Contact Form
+  const contactForm = document.getElementById("contactPageForm");
+  if (contactForm) {
+    contactForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("cName")?.value.trim() || "Traveller";
+      const phone = document.getElementById("cPhone")?.value.trim() || "";
+      const email = document.getElementById("cEmail")?.value.trim() || "";
+      const subject = document.getElementById("cSubject")?.value.trim() || "General Enquiry";
+      const msg = document.getElementById("cMsg")?.value.trim() || "";
+      const text = encodeURIComponent(
+        `Hi Ram Setu / SkyTourism! Name: ${name}, Phone: ${phone}, Email: ${email}, Subject: ${subject}. Message: ${msg}`
+      );
+      showToast(`Thanks ${name}! Opening WhatsApp...`);
+      setTimeout(() => {
+        window.open(`https://wa.me/919444377980?text=${text}`, "_blank", "noopener");
+      }, 500);
+    });
+  }
+
+  // Dedicated Tour Booking Form
+  const fullBookingForm = document.getElementById("fullBookingForm");
+  if (fullBookingForm) {
+    fullBookingForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("tbName")?.value.trim() || "Traveller";
+      const phone = document.getElementById("tbPhone")?.value.trim() || "";
+      const email = document.getElementById("tbEmail")?.value.trim() || "";
+      const pkg = document.getElementById("tbPackage")?.value || "";
+      const date = document.getElementById("tbDate")?.value || "";
+      const adults = document.getElementById("tbAdults")?.value || "2";
+      const children = document.getElementById("tbChildren")?.value || "0";
+      const notes = document.getElementById("tbNotes")?.value.trim() || "";
+      const text = encodeURIComponent(
+        `Hi Ram Setu / SkyTourism! Tour Booking Request:\nName: ${name}\nPhone: ${phone}\nEmail: ${email}\nPackage: ${pkg}\nTravel Date: ${date}\nAdults: ${adults}, Children: ${children}\nNotes: ${notes}`
+      );
+      showToast(`Booking request ready for ${name}! Opening WhatsApp...`);
+      setTimeout(() => {
+        window.open(`https://wa.me/919444377980?text=${text}`, "_blank", "noopener");
+      }, 500);
+    });
+  }
+})();
+
+/* Room Bookings Filter */
+(function () {
+  "use strict";
+  const rPills = Array.from(document.querySelectorAll("[data-room-filter]"));
+  const rCards = Array.from(document.querySelectorAll(".room-card"));
+  if (rPills.length && rCards.length) {
+    rPills.forEach((pill) => {
+      pill.addEventListener("click", () => {
+        rPills.forEach((p) => p.classList.remove("active"));
+        pill.classList.add("active");
+        const f = pill.dataset.roomFilter;
+        rCards.forEach((card) => {
+          const match = f === "all" || card.dataset.cat === f;
+          card.classList.toggle("hidden-item", !match);
+        });
+      });
+    });
+  }
+})();
