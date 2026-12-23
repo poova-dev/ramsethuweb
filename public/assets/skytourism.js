@@ -239,12 +239,12 @@
     const tour = bookTourInput?.value || "Tour Package";
     const guests = document.getElementById("bookGuests")?.value || "2";
     const msg = encodeURIComponent(
-      `Hi SkyTourism! I'm ${name}. I'd like to enquire about "${tour}" for ${guests} guests. Phone: ${phone}`
+      `Hi RAMASETU.LK / Sky Tourism! I'm ${name}. I'd like to enquire about "${tour}" for ${guests} guests. Phone: ${phone}`
     );
     closeBooking();
     showToast(`Thank you, ${name}! Opening WhatsApp enquiry...`);
     setTimeout(() => {
-      window.open(`https://wa.me/919444377980?text=${msg}`, "_blank", "noopener");
+      window.open(`https://wa.me/94701115556?text=${msg}`, "_blank", "noopener");
     }, 550);
   });
 

@@ -422,11 +422,11 @@ textarea {
    ========================================================================== */
 .hero {
   position: relative;
-  min-height: 620px;
+  min-height: 560px;
   display: flex;
   align-items: center;
   background: var(--navy-deep);
-  margin-bottom: 58px;
+  margin-bottom: 0;
 }
 
 .hero-slides {
@@ -473,7 +473,7 @@ textarea {
   position: relative;
   z-index: 2;
   width: 100%;
-  padding: 96px 20px 136px;
+  padding: 96px 20px;
 }
 
 .hero-text {
@@ -640,8 +640,8 @@ textarea {
    Section 1: Tour Categories (Curved Arc Fan)
    ========================================================================== */
 .categories-section {
-  padding-top: 86px;
-  padding-bottom: 72px;
+  padding-top: 76px;
+  padding-bottom: 64px;
 }
 
 .arc-track {
@@ -1997,12 +1997,22 @@ textarea {
 }
 
 /* ==========================================================================
-   Responsive Breakpoints
+   Responsive Breakpoints (Mobile-First Polish & Fixes)
    ========================================================================== */
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
 @media (max-width: 1120px) {
   .tour-grid,
   .guide-grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+  .guide-grid {
+    gap: 72px 24px;
+    padding-top: 56px;
   }
   .arc-track {
     grid-template-columns: repeat(3, 1fr);
@@ -2027,23 +2037,51 @@ textarea {
   .topbar {
     display: none;
   }
+  .navbar {
+    height: 72px;
+    padding-right: 16px;
+  }
+  .brand-wing {
+    padding: 0 42px 0 16px;
+  }
+  .brand-logo img {
+    height: 42px;
+  }
   .nav-links {
     position: fixed;
-    top: 78px;
+    top: 72px;
     left: 0;
     right: 0;
+    max-height: calc(100vh - 72px);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
     background: var(--white);
     flex-direction: column;
-    align-items: flex-start;
-    padding: 20px 24px 28px;
-    gap: 6px;
-    box-shadow: var(--shadow-md);
-    transform: translateY(-130%);
-    transition: transform 0.28s ease;
+    align-items: stretch;
+    padding: 16px 20px 28px;
+    gap: 2px;
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-16px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: transform 0.25s ease, opacity 0.25s ease, visibility 0.25s ease;
     z-index: 95;
   }
   .nav-links.open {
     transform: translateY(0);
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+  .nav-item {
+    border-bottom: 1px solid #f0f5f7;
+  }
+  .nav-link {
+    width: 100%;
+    justify-content: space-between;
+    padding: 12px 4px;
+    font-size: 0.98rem;
   }
   .dropdown-menu {
     position: static;
@@ -2052,7 +2090,13 @@ textarea {
     transform: none;
     box-shadow: none;
     border: 0;
-    padding: 4px 0 6px 14px;
+    padding: 0 0 10px 12px;
+    min-width: 0;
+  }
+  .dropdown-menu a {
+    padding: 8px 10px;
+    font-size: 0.9rem;
+    color: var(--muted);
   }
   .mobile-toggle {
     display: inline-flex;
@@ -2060,13 +2104,11 @@ textarea {
   .nav-actions .btn-navy {
     display: none;
   }
-  .search-bar {
-    grid-template-columns: 1fr 1fr;
+  .section {
+    padding: 68px 0;
   }
-  .search-field {
-    border-right: 0;
-    border-bottom: 1px solid var(--line);
-    padding-bottom: 10px;
+  .section-head {
+    margin-bottom: 34px;
   }
   .plan-grid,
   .blog-grid,
@@ -2075,6 +2117,10 @@ textarea {
   }
   .testi-card {
     opacity: 1;
+    transform: none;
+    margin-bottom: 14px;
+  }
+  .testi-card.active {
     transform: none;
   }
   .gallery-mosaic {
@@ -2088,72 +2134,229 @@ textarea {
   }
   .stats-row {
     grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
   }
   .stat-bubble-wrap:nth-child(odd),
   .stat-bubble-wrap:nth-child(even) {
     transform: none;
   }
+  .stat-ring {
+    width: 185px;
+    height: 185px;
+  }
   .section-head.split {
     flex-direction: column;
     align-items: flex-start;
+    gap: 16px;
+  }
+  .filter-pills {
+    width: 100%;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-bottom: 4px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .filter-pill {
+    flex-shrink: 0;
   }
 }
 
 @media (max-width: 600px) {
+  .container {
+    padding: 0 16px;
+  }
+  .navbar {
+    height: 66px;
+  }
+  .nav-links {
+    top: 66px;
+    max-height: calc(100vh - 66px);
+  }
   .brand-wing {
-    padding-right: 42px;
+    padding: 0 34px 0 12px;
+    clip-path: polygon(0 0, 100% 0, calc(100% - 22px) 100%, 0 100%);
+  }
+  .brand-logo img {
+    height: 38px;
   }
   .hero {
-    min-height: 540px;
-    margin-bottom: 180px;
+    min-height: 450px;
+    margin-bottom: 0;
+  }
+  .hero-content {
+    padding: 64px 16px 56px;
+  }
+  .hero-script {
+    font-size: 1.85rem;
+  }
+  .hero-title {
+    font-size: clamp(2rem, 8.2vw, 2.75rem);
+    margin-bottom: 22px;
+  }
+  .hero-actions {
+    gap: 10px;
+  }
+  .hero-actions .btn {
+    padding: 12px 22px;
+    font-size: 0.88rem;
   }
   .hero-controls {
     display: none;
   }
-  .search-float-wrap {
-    bottom: -150px;
+  .section {
+    padding: 54px 0;
   }
-  .search-bar {
-    grid-template-columns: 1fr;
+  .categories-section {
+    padding-top: 52px;
+    padding-bottom: 44px;
   }
-  .arc-track,
+  .section-title {
+    font-size: clamp(1.65rem, 6.5vw, 2.05rem);
+  }
+  .section-subtitle {
+    font-size: 0.9rem;
+  }
+  .arc-track {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    padding: 8px 0 4px;
+  }
+  .arc-track .cat-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    max-width: 240px;
+    margin: 0 auto;
+    width: 100%;
+  }
+  .cat-thumb {
+    border-radius: 16px;
+    margin-bottom: 10px;
+  }
+  .cat-title {
+    font-size: 0.96rem;
+  }
   .tour-grid,
   .guide-grid,
   .footer-grid,
-  .stats-row,
   .form-grid {
     grid-template-columns: 1fr;
   }
+  .guide-grid {
+    gap: 74px;
+    padding-top: 58px;
+  }
+  .stats-row {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+  .stat-ring {
+    width: 150px;
+    height: 150px;
+    padding: 10px;
+  }
+  .stat-ring::before {
+    top: 14px;
+    right: 14px;
+    width: 11px;
+    height: 11px;
+  }
+  .stat-num {
+    font-size: 1.75rem;
+  }
+  .stat-label {
+    font-size: 0.78rem;
+  }
+  .coverflow-wrap {
+    height: 360px;
+  }
   .coverflow-card {
-    width: 250px;
-    height: 340px;
+    width: min(258px, 76vw);
+    height: 318px;
+    border-radius: 20px;
   }
   .coverflow-card.pos--1 {
-    transform: translateX(-125px) scale(0.84);
+    transform: translateX(-115px) scale(0.84);
   }
   .coverflow-card.pos-1 {
-    transform: translateX(125px) scale(0.84);
+    transform: translateX(115px) scale(0.84);
   }
-  .drag-badge {
-    transform: translate(-50%, 145px);
+  .coverflow-info {
+    left: 14px;
+    right: 14px;
+    bottom: 14px;
+  }
+  .coverflow-info h3 {
+    font-size: 1.15rem;
   }
   .partners-row {
     grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  .newsletter-bar {
+    padding: 36px 0;
   }
   .newsletter-form {
+    width: 100%;
     flex-direction: column;
     align-items: stretch;
   }
+  .newsletter-form input {
+    width: 100%;
+    height: 48px;
+  }
+  .footer-bottom-inner {
+    justify-content: center;
+    text-align: center;
+  }
   .collage {
     grid-template-columns: 1fr;
+    gap: 14px;
   }
   .collage-tall {
-    height: 290px;
-    border-radius: 24px;
+    height: 260px;
+    border-radius: 22px;
   }
   .collage-top,
   .collage-bottom {
-    border-radius: 24px;
+    height: 190px;
+    border-radius: 22px;
+  }
+  .page-hero {
+    min-height: 220px;
+    padding: 46px 16px;
+  }
+  .modal-box {
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 24px 18px;
+    border-radius: 20px;
+  }
+  .scroll-top {
+    right: 14px;
+    bottom: 16px;
+    width: 40px;
+    height: 40px;
+  }
+  .toast {
+    width: calc(100% - 32px);
+    max-width: 360px;
+    text-align: center;
+    font-size: 0.84rem;
+    border-radius: 14px;
+  }
+}
+
+@media (max-width: 390px) {
+  .tour-foot {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .tour-foot .btn {
+    width: 100%;
+  }
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
   }
 }
 
