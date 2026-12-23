@@ -2479,3 +2479,114 @@ textarea {
   color: var(--teal);
   flex-shrink: 0;
 }
+
+/* ==========================================================================
+   Ram Setu Packages Timeline & Pricing Cards
+   ========================================================================== */
+.itinerary-list {
+  display: grid;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.itinerary-row {
+  display: grid;
+  grid-template-columns: 118px 1fr;
+  gap: 18px;
+  align-items: center;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 16px 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.itinerary-row.highlight {
+  background: linear-gradient(120deg, var(--teal) 0%, #1489a7 100%);
+  border-color: var(--teal);
+  color: var(--white);
+}
+
+.itinerary-time {
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--teal-dark);
+  background: var(--teal-soft);
+  padding: 8px 12px;
+  border-radius: 12px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.itinerary-row.highlight .itinerary-time {
+  background: rgba(255, 255, 255, 0.22);
+  color: var(--white);
+}
+
+.itinerary-row h4 {
+  margin: 0 0 2px;
+  font-size: 1.04rem;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.itinerary-row p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.itinerary-row.highlight h4,
+.itinerary-row.highlight p {
+  color: var(--white);
+}
+
+.price-split {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  margin: 22px 0;
+}
+
+.price-box {
+  background: var(--teal-soft);
+  border: 1.5px solid var(--teal-border);
+  border-radius: 18px;
+  padding: 20px;
+}
+
+.price-box strong {
+  display: block;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--teal-dark);
+  margin-bottom: 4px;
+}
+
+.price-box .big {
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: var(--navy);
+  line-height: 1.1;
+}
+
+.price-box span {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+@media (max-width: 600px) {
+  .itinerary-row {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .itinerary-time {
+    justify-self: start;
+  }
+  .price-split {
+    grid-template-columns: 1fr;
+  }
+}
