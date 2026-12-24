@@ -115,6 +115,20 @@
   if (cfCards.length) {
     renderCoverflow();
 
+    const cfWrap = document.querySelector(".coverflow-wrap");
+    let cfTimer = null;
+
+    function startCfAuto() {
+      clearInterval(cfTimer);
+      cfTimer = setInterval(() => {
+        const visible = getVisibleCards();
+        if (visible.length > 1) {
+          cfIndex += 1;
+          renderCoverflow();
+        }
+      }, 3400);
+    }
+
     cfCards.forEach((card) => {
       card.addEventListener("click", () => {
         const visible = getVisibleCards();
@@ -122,6 +136,7 @@
         if (i !== -1 && i !== cfIndex) {
           cfIndex = i;
           renderCoverflow();
+          startCfAuto();
         }
       });
     });
@@ -129,10 +144,12 @@
     document.getElementById("cfPrev")?.addEventListener("click", () => {
       cfIndex -= 1;
       renderCoverflow();
+      startCfAuto();
     });
     document.getElementById("cfNext")?.addEventListener("click", () => {
       cfIndex += 1;
       renderCoverflow();
+      startCfAuto();
     });
 
     filterPills.forEach((pill) => {
@@ -142,8 +159,16 @@
         activeFilter = pill.dataset.filter || "all";
         cfIndex = activeFilter === "all" ? 2 : 0;
         renderCoverflow();
+        startCfAuto();
       });
     });
+
+    cfWrap?.addEventListener("mouseenter", () => clearInterval(cfTimer));
+    cfWrap?.addEventListener("mouseleave", startCfAuto);
+    cfWrap?.addEventListener("touchstart", () => clearInterval(cfTimer), { passive: true });
+    cfWrap?.addEventListener("touchend", startCfAuto, { passive: true });
+
+    startCfAuto();
   }
 
   // Category pager dots (subtle visual cycle highlight)
@@ -412,4 +437,58 @@
       });
     });
   }
+})();
+
+/* Ram Setu & Sri Lanka Experiences Left/Right Carousel */
+(function () {
+  "use strict";
+  const track = document.getElementById("catTrack");
+  const prevBtn = document.getElementById("catPrev");
+  const nextBtn = document.getElementById("catNext");
+  if (!track) return;
+
+  function stepSize() {
+    const card = track.querySelector(".cat-card");
+    return card ? card.getBoundingClientRect().width + 22 : 280;
+  }
+
+  let dir = 1;
+  let timer = null;
+
+  function slideStep(direction) {
+    const maxScroll = track.scrollWidth - track.clientWidth;
+    if (direction > 0 && track.scrollLeft >= maxScroll - 4) {
+      track.scrollTo({ left: 0, behavior: "smooth" });
+    } else if (direction < 0 && track.scrollLeft <= 4) {
+      track.scrollTo({ left: maxScroll, behavior: "smooth" });
+    } else {
+      track.scrollBy({ left: direction * stepSize(), behavior: "smooth" });
+    }
+  }
+
+  function startAuto() {
+    clearInterval(timer);
+    timer = setInterval(() => {
+      const maxScroll = track.scrollWidth - track.clientWidth;
+      if (track.scrollLeft >= maxScroll - 4) dir = -1;
+      else if (track.scrollLeft <= 4) dir = 1;
+      track.scrollBy({ left: dir * stepSize(), behavior: "smooth" });
+    }, 3200);
+  }
+
+  prevBtn?.addEventListener("click", () => {
+    slideStep(-1);
+    startAuto();
+  });
+  nextBtn?.addEventListener("click", () => {
+    slideStep(1);
+    startAuto();
+  });
+
+  track.addEventListener("mouseenter", () => clearInterval(timer));
+  track.addEventListener("mouseleave", startAuto);
+  track.addEventListener("touchstart", () => clearInterval(timer), { passive: true });
+  track.addEventListener("touchend", startAuto, { passive: true });
+
+  startAuto();
 })();

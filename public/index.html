@@ -8,10 +8,18 @@
   <link rel="icon" href="/assets/ram-setu-logo.jpg" type="image/jpeg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Montez&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/assets/skytourism.css" />
 </head>
 <body>
+
+  <!-- Ambient Beach Video Background (behind white sections) -->
+  <div class="site-video-bg" aria-hidden="true">
+    <video autoplay muted loop playsinline preload="auto" poster="/assets/images/ram-setu-hero.jpg">
+      <source src="/assets/images/beach-bg.webm" type="video/webm" />
+    </video>
+    <div class="site-video-veil"></div>
+  </div>
 
   <!-- Top Utility Bar -->
   <div class="topbar">
@@ -94,13 +102,13 @@
   <section class="hero">
     <div class="hero-slides">
       <div class="hero-slide active" data-script="RAMASETU.LK • The Divine Bridge of Indo Lanka" data-title="Ram Setu &amp;<br/>Sri Lanka Tours">
-        <img src="/wp-content/uploads/2026/03/Sri-Lanka.webp" alt="Ram Setu Northern Sri Lanka coastline" />
+        <img src="/assets/images/ram-setu-hero.jpg" alt="Ram Setu turquoise ocean sandbanks in Northern Sri Lanka" />
       </div>
       <div class="hero-slide" data-script="The Divine Spiritual Experience" data-title="Ramasetu Aarati<br/>Talaimannar">
-        <img src="/wp-content/uploads/2026/03/srilanka-tours-sky-tourism.webp" alt="Scenic Sri Lanka railway and lush hills" />
+        <img src="/assets/images/ramasetu-aarati.jpg" alt="Evening coastal Ramasetu Aarati ceremony at sunset" />
       </div>
       <div class="hero-slide" data-script="Ramayana Tourism &amp; Boat Tours" data-title="Sacred Journeys<br/>Across Sri Lanka">
-        <img src="/wp-content/uploads/2026/03/sri-1.webp" alt="Northern Sri Lanka heritage destination" />
+        <img src="/assets/images/ram-setu-boat.jpg" alt="Passenger boat cruising beside Ram Setu sandbanks" />
       </div>
     </div>
     <div class="hero-overlay"></div>
@@ -145,32 +153,50 @@
         <h2 class="section-title">Ram Setu &amp; Sri Lanka Experiences</h2>
       </div>
 
-      <div class="arc-track reveal">
-        <a href="/ram-setu-packages/#boating" class="cat-card" data-tilt="-2">
-          <div class="cat-thumb"><img src="/wp-content/uploads/2026/03/Sri-Lanka.webp" alt="Boat Tour and Booking" /></div>
-          <h3 class="cat-title">Boat Tour</h3>
-          <span class="cat-link">Book Now</span>
-        </a>
-        <a href="/ram-setu-packages/#aarati" class="cat-card" data-tilt="-1">
-          <div class="cat-thumb"><img src="/wp-content/uploads/2026/03/sri-4.webp" alt="Ramasetu Aarati" /></div>
-          <h3 class="cat-title">Ramasetu Aarati</h3>
-          <span class="cat-link">Spiritual</span>
-        </a>
-        <a href="/srilanka-tours/" class="cat-card" data-tilt="0">
-          <div class="cat-thumb"><img src="/wp-content/uploads/2026/03/srilanka-tours-sky-tourism.webp" alt="Ramayana Tourism Packages" /></div>
-          <h3 class="cat-title">Ramayana Tours</h3>
-          <span class="cat-link">See Packages</span>
-        </a>
-        <a href="/room-bookings/" class="cat-card" data-tilt="1">
-          <div class="cat-thumb"><img src="/wp-content/uploads/2026/03/sri-5.webp" alt="Ram Setu Tourism Resort" /></div>
-          <h3 class="cat-title">Tourism Resort</h3>
-          <span class="cat-link">Book Rooms</span>
-        </a>
-        <a href="/contact-us/" class="cat-card" data-tilt="2">
-          <div class="cat-thumb"><img src="/wp-content/uploads/2026/03/sri-7.webp" alt="International Tourism Promotion" /></div>
-          <h3 class="cat-title">Global Promotion</h3>
-          <span class="cat-link">Connect</span>
-        </a>
+      <div class="arc-carousel reveal">
+        <button class="cat-arrow prev" id="catPrev" aria-label="Scroll left">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <div class="arc-track" id="catTrack">
+          <a href="/ram-setu-packages/#boating" class="cat-card">
+            <div class="cat-thumb"><img src="/assets/images/ram-setu-boat.jpg" alt="Boat Tour and Booking" /></div>
+            <h3 class="cat-title">Boat Tour</h3>
+            <span class="cat-link">Book Now</span>
+          </a>
+          <a href="/ram-setu-packages/#aarati" class="cat-card">
+            <div class="cat-thumb"><img src="/assets/images/ramasetu-aarati.jpg" alt="Ramasetu Aarati" /></div>
+            <h3 class="cat-title">Ramasetu Aarati</h3>
+            <span class="cat-link">Spiritual</span>
+          </a>
+          <a href="/srilanka-tours/" class="cat-card">
+            <div class="cat-thumb"><img src="/assets/images/sigiriya-aerial.jpg" alt="Ramayana Tourism Packages" /></div>
+            <h3 class="cat-title">Ramayana Tours</h3>
+            <span class="cat-link">See Packages</span>
+          </a>
+          <a href="/room-bookings/" class="cat-card">
+            <div class="cat-thumb"><img src="/assets/images/talaimannar-lighthouse.jpg" alt="Ram Setu Tourism Resort" /></div>
+            <h3 class="cat-title">Tourism Resort</h3>
+            <span class="cat-link">Book Rooms</span>
+          </a>
+          <a href="/contact-us/" class="cat-card">
+            <div class="cat-thumb"><img src="/assets/images/nallur-jaffna.jpg" alt="International Tourism Promotion" /></div>
+            <h3 class="cat-title">Global Promotion</h3>
+            <span class="cat-link">Connect</span>
+          </a>
+          <a href="/ram-setu-packages/#oneday" class="cat-card">
+            <div class="cat-thumb"><img src="/assets/images/ram-setu-hero.jpg" alt="Rama Setu One Day Tour" /></div>
+            <h3 class="cat-title">One Day Tour</h3>
+            <span class="cat-link">7 AM – 7 PM</span>
+          </a>
+          <a href="/ram-setu-packages/" class="cat-card">
+            <div class="cat-thumb"><img src="/assets/images/talaimannar-pier.jpg" alt="Talaimannar Pier" /></div>
+            <h3 class="cat-title">Talaimannar Pier</h3>
+            <span class="cat-link">Explore</span>
+          </a>
+        </div>
+        <button class="cat-arrow next" id="catNext" aria-label="Scroll right">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
       </div>
     </div>
   </section>
@@ -194,7 +220,7 @@
 
       <div class="coverflow-wrap reveal">
         <article class="coverflow-card" data-cat="jaffna">
-          <img src="/wp-content/uploads/2026/03/sri-1.webp" alt="Jaffna Heritage" />
+          <img src="/assets/images/nallur-jaffna.jpg" alt="Nallur Kandaswamy Temple Jaffna" />
           <div class="coverflow-info">
             <div><h3>Jaffna</h3><span>Heritage &amp; Temples</span></div>
             <a href="/srilanka-tours/" class="btn btn-outline-light btn-sm">View All →</a>
@@ -202,15 +228,15 @@
         </article>
 
         <article class="coverflow-card" data-cat="hills">
-          <img src="/wp-content/uploads/2026/03/sri-3.webp" alt="Kandy & Nuwara Eliya" />
+          <img src="/assets/images/sigiriya-aerial.jpg" alt="Sigiriya Rock Fortress Sri Lanka" />
           <div class="coverflow-info">
-            <div><h3>Nuwara Eliya</h3><span>Ramayana Hills</span></div>
+            <div><h3>Sigiriya</h3><span>Cultural Triangle</span></div>
             <a href="/srilanka-tours/" class="btn btn-outline-light btn-sm">View All →</a>
           </div>
         </article>
 
         <article class="coverflow-card" data-cat="talaimannar">
-          <img src="/wp-content/uploads/2026/03/Sri-Lanka.webp" alt="Talaimannar & Ram Setu" />
+          <img src="/assets/images/ram-setu-hero.jpg" alt="Talaimannar & Ram Setu" />
           <div class="coverflow-info">
             <div><h3>Talaimannar</h3><span>Ram Setu Bridge</span></div>
             <a href="/ram-setu-packages/" class="btn btn-outline-light btn-sm">View All →</a>
@@ -226,26 +252,26 @@
         </article>
 
         <article class="coverflow-card" data-cat="coastal">
-          <img src="/wp-content/uploads/2026/03/sri-5.webp" alt="Colombo & Bentota Coast" />
+          <img src="/assets/images/talaimannar-lighthouse.jpg" alt="Talaimannar Lighthouse Coast" />
           <div class="coverflow-info">
-            <div><h3>Bentota Coast</h3><span>Beach &amp; Resort</span></div>
-            <a href="/srilanka-tours/" class="btn btn-outline-light btn-sm">View All →</a>
+            <div><h3>Mannar Lighthouse</h3><span>Coastal View</span></div>
+            <a href="/ram-setu-packages/" class="btn btn-outline-light btn-sm">View All →</a>
           </div>
         </article>
 
         <article class="coverflow-card" data-cat="jaffna">
-          <img src="/wp-content/uploads/2026/03/sri-7.webp" alt="Sigiriya & Dambulla" />
+          <img src="/assets/images/ramasetu-aarati.jpg" alt="Ramasetu Aarati Sunset" />
           <div class="coverflow-info">
-            <div><h3>Sigiriya</h3><span>Cultural Triangle</span></div>
-            <a href="/srilanka-tours/" class="btn btn-outline-light btn-sm">View All →</a>
+            <div><h3>Aarati Point</h3><span>Evening Prayer</span></div>
+            <a href="/ram-setu-packages/#aarati" class="btn btn-outline-light btn-sm">View All →</a>
           </div>
         </article>
 
         <article class="coverflow-card" data-cat="coastal">
-          <img src="/wp-content/uploads/2026/03/sri-8.webp" alt="Mannar & Trincomalee" />
+          <img src="/assets/images/talaimannar-pier.jpg" alt="Talaimannar Pier" />
           <div class="coverflow-info">
-            <div><h3>Mannar Coast</h3><span>Sunset &amp; Wildlife</span></div>
-            <a href="/srilanka-tours/" class="btn btn-outline-light btn-sm">View All →</a>
+            <div><h3>Talaimannar Pier</h3><span>Historic Bridge</span></div>
+            <a href="/ram-setu-packages/" class="btn btn-outline-light btn-sm">View All →</a>
           </div>
         </article>
       </div>
@@ -270,7 +296,7 @@
       <div class="tour-grid-3 reveal">
         <article class="tour-card">
           <div class="tour-img">
-            <img src="/wp-content/uploads/2026/03/sri-4.webp" alt="Ramasetu Aarati Ceremony" />
+            <img src="/assets/images/ramasetu-aarati.jpg" alt="Ramasetu Aarati Ceremony" />
             <span class="tour-badge">Spiritual</span>
           </div>
           <div class="tour-body">
@@ -292,7 +318,7 @@
 
         <article class="tour-card">
           <div class="tour-img">
-            <img src="/wp-content/uploads/2026/03/Sri-Lanka.webp" alt="Ram Setu Boating Tour" />
+            <img src="/assets/images/ram-setu-boat.jpg" alt="Ram Setu Boating Tour" />
             <span class="tour-badge">Best Seller</span>
           </div>
           <div class="tour-body">
@@ -313,7 +339,7 @@
 
         <article class="tour-card">
           <div class="tour-img">
-            <img src="/wp-content/uploads/2026/03/srilanka-tours-sky-tourism.webp" alt="Rama Setu One Day Tour" />
+            <img src="/assets/images/ram-setu-hero.jpg" alt="Rama Setu One Day Tour" />
             <span class="tour-badge">Full Day</span>
           </div>
           <div class="tour-body">
@@ -341,14 +367,14 @@
       <div class="plan-grid reveal">
         <div class="collage">
           <div class="collage-tall">
-            <img src="/wp-content/uploads/2026/03/Sri-Lanka.webp" alt="Ram Setu ocean bridge view" />
+            <img src="/assets/images/ram-setu-aerial.jpg" alt="Ram Setu aerial sandbanks bridge" />
           </div>
           <div class="collage-stack">
             <div class="collage-top">
-              <img src="/wp-content/uploads/2026/03/sri-1.webp" alt="Northern Sri Lanka heritage" />
+              <img src="/assets/images/ramasetu-aarati.jpg" alt="Ramasetu Aarati evening ceremony" />
             </div>
             <div class="collage-bottom">
-              <img src="/wp-content/uploads/2026/03/sri-3.webp" alt="Sri Lanka hills" />
+              <img src="/assets/images/nallur-jaffna.jpg" alt="Nallur Kandaswamy Kovil Jaffna" />
             </div>
           </div>
         </div>
@@ -400,7 +426,7 @@
       <div class="tour-grid reveal">
         <article class="tour-card">
           <div class="tour-img">
-            <img src="/wp-content/uploads/2026/03/Sri-Lanka.webp" alt="Ramayana Trail & Ram Setu" />
+            <img src="/assets/images/ram-setu-hero.jpg" alt="Ramayana Trail & Ram Setu" />
             <span class="tour-badge">Signature</span>
           </div>
           <div class="tour-body">
@@ -438,7 +464,7 @@
 
         <article class="tour-card">
           <div class="tour-img">
-            <img src="/wp-content/uploads/2026/03/sri-1.webp" alt="Jaffna & Talaimannar Heritage" />
+            <img src="/assets/images/nallur-jaffna.jpg" alt="Jaffna & Talaimannar Heritage" />
           </div>
           <div class="tour-body">
             <h3>Jaffna &amp; Talaimannar</h3>
@@ -456,7 +482,7 @@
 
         <article class="tour-card">
           <div class="tour-img">
-            <img src="/wp-content/uploads/2026/03/sri-3.webp" alt="Kandy, Nuwara Eliya & Ella" />
+            <img src="/assets/images/sigiriya-aerial.jpg" alt="Kandy, Nuwara Eliya & Sigiriya" />
           </div>
           <div class="tour-body">
             <h3>Kandy, Nuwara Eliya &amp; Ella</h3>
@@ -493,7 +519,7 @@
       <div class="tour-grid reveal">
         <article class="tour-card room-card">
           <div class="tour-img">
-            <img src="/wp-content/uploads/2026/03/Sri-Lanka.webp" alt="Ram Setu Sea View Resort" />
+            <img src="/assets/images/talaimannar-lighthouse.jpg" alt="Ram Setu Tourism Resort" />
             <span class="tour-badge">Ocean View</span>
           </div>
           <div class="tour-body">
@@ -515,7 +541,7 @@
 
         <article class="tour-card room-card">
           <div class="tour-img">
-            <img src="/wp-content/uploads/2026/03/sri-1.webp" alt="Jaffna Heritage Comfort Inn" />
+            <img src="/assets/images/nallur-jaffna.jpg" alt="Jaffna Heritage Comfort Inn" />
             <span class="tour-badge">Popular</span>
           </div>
           <div class="tour-body">
@@ -536,7 +562,7 @@
 
         <article class="tour-card room-card">
           <div class="tour-img">
-            <img src="/wp-content/uploads/2026/03/sri-5.webp" alt="KKS Road Family Suite" />
+            <img src="/assets/images/talaimannar-pier.jpg" alt="KKS Road Family Suite" />
             <span class="tour-badge">Direct Hub</span>
           </div>
           <div class="tour-body">
@@ -590,18 +616,18 @@
 
       <div class="gallery-mosaic reveal">
         <div class="gallery-col side">
-          <div class="gallery-tile"><img src="/wp-content/uploads/2026/03/sri-1.webp" alt="Jaffna Sri Lanka" /></div>
+          <div class="gallery-tile"><img src="/assets/images/nallur-jaffna.jpg" alt="Nallur Kandaswamy Temple Jaffna" /></div>
         </div>
         <div class="gallery-col">
-          <div class="gallery-tile"><img src="/wp-content/uploads/2026/03/sri-3.webp" alt="Sri Lanka Tea Hills" /></div>
-          <div class="gallery-tile"><img src="/wp-content/uploads/2026/03/sri-4.webp" alt="Sri Lanka Spiritual Coast" /></div>
+          <div class="gallery-tile"><img src="/assets/images/sigiriya-aerial.jpg" alt="Sigiriya Aerial View" /></div>
+          <div class="gallery-tile"><img src="/assets/images/ramasetu-aarati.jpg" alt="Ramasetu Aarati Ceremony" /></div>
         </div>
         <div class="gallery-col center">
-          <div class="gallery-tile"><img src="/wp-content/uploads/2026/03/Sri-Lanka.webp" alt="Ram Setu Sri Lanka" /></div>
+          <div class="gallery-tile"><img src="/assets/images/ram-setu-aerial.jpg" alt="Ram Setu Aerial Bridge" /></div>
         </div>
         <div class="gallery-col">
-          <div class="gallery-tile"><img src="/wp-content/uploads/2026/03/sri-5.webp" alt="Bentota Coast" /></div>
-          <div class="gallery-tile"><img src="/wp-content/uploads/2026/03/sri-7.webp" alt="Sigiriya Sri Lanka" /></div>
+          <div class="gallery-tile"><img src="/assets/images/ram-setu-boat.jpg" alt="Ram Setu Boating Tour" /></div>
+          <div class="gallery-tile"><img src="/assets/images/talaimannar-lighthouse.jpg" alt="Talaimannar Lighthouse" /></div>
         </div>
         <div class="gallery-col side">
           <div class="gallery-tile"><img src="/wp-content/uploads/2026/03/srilanka-tours-sky-tourism.webp" alt="Ella Nine Arch Bridge" /></div>
@@ -797,12 +823,12 @@
       <div class="footer-col">
         <h4>Sri Lanka Photos</h4>
         <div class="insta-grid">
-          <a href="/gallery/"><img src="/wp-content/uploads/2026/03/Sri-Lanka.webp" alt="Gallery 1" /></a>
-          <a href="/gallery/"><img src="/wp-content/uploads/2026/03/sri-1.webp" alt="Gallery 2" /></a>
-          <a href="/gallery/"><img src="/wp-content/uploads/2026/03/sri-3.webp" alt="Gallery 3" /></a>
-          <a href="/gallery/"><img src="/wp-content/uploads/2026/03/sri-4.webp" alt="Gallery 4" /></a>
-          <a href="/gallery/"><img src="/wp-content/uploads/2026/03/sri-5.webp" alt="Gallery 5" /></a>
-          <a href="/gallery/"><img src="/wp-content/uploads/2026/03/srilanka-tours-sky-tourism.webp" alt="Gallery 6" /></a>
+          <a href="/gallery/"><img src="/assets/images/ram-setu-hero.jpg" alt="Gallery 1" /></a>
+          <a href="/gallery/"><img src="/assets/images/ramasetu-aarati.jpg" alt="Gallery 2" /></a>
+          <a href="/gallery/"><img src="/assets/images/ram-setu-boat.jpg" alt="Gallery 3" /></a>
+          <a href="/gallery/"><img src="/assets/images/nallur-jaffna.jpg" alt="Gallery 4" /></a>
+          <a href="/gallery/"><img src="/assets/images/talaimannar-lighthouse.jpg" alt="Gallery 5" /></a>
+          <a href="/gallery/"><img src="/assets/images/sigiriya-aerial.jpg" alt="Gallery 6" /></a>
         </div>
       </div>
     </div>
