@@ -492,3 +492,17 @@
 
   startAuto();
 })();
+
+/* Seamless Infinite Marquee Clone */
+(function () {
+  "use strict";
+  const mTrack = document.getElementById("catMarquee");
+  if (!mTrack || mTrack.dataset.cloned) return;
+  const items = Array.from(mTrack.children);
+  items.forEach((node) => {
+    const clone = node.cloneNode(true);
+    clone.setAttribute("aria-hidden", "true");
+    mTrack.appendChild(clone);
+  });
+  mTrack.dataset.cloned = "true";
+})();
