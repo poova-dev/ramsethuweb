@@ -318,18 +318,21 @@ textarea {
 .brand-logo {
   display: inline-flex;
   align-items: center;
-  padding: 2px;
-  background: rgba(255, 255, 255, 0.92);
-  border-radius: 10px;
+  justify-content: center;
+  padding: 0;
+  background: transparent;
+  border-radius: 50%;
   overflow: hidden;
-  box-shadow: 0 6px 18px rgba(11, 42, 51, 0.18);
+  box-shadow: 0 4px 14px rgba(11, 42, 51, 0.25);
+  flex-shrink: 0;
 }
 
 .brand-logo img {
-  height: 48px;
-  width: auto;
-  border-radius: 8px;
-  object-fit: cover;
+  display: block;
+  height: 60px;
+  width: 60px;
+  border-radius: 50%;
+  object-fit: contain;
 }
 
 .nav-links {
@@ -1744,10 +1747,12 @@ textarea {
 }
 
 .footer-brand img {
-  height: 68px;
-  width: auto;
-  border-radius: 10px;
-  box-shadow: 0 8px 20px rgba(17, 61, 72, 0.12);
+  display: block;
+  height: 110px;
+  width: 110px;
+  border-radius: 50%;
+  object-fit: contain;
+  box-shadow: 0 8px 22px rgba(17, 61, 72, 0.16);
   margin-bottom: 16px;
 }
 
@@ -2117,7 +2122,8 @@ body {
     padding: 0 42px 0 16px;
   }
   .brand-logo img {
-    height: 42px;
+    height: 54px;
+    width: 54px;
   }
   .nav-links {
     position: fixed;
@@ -2249,7 +2255,8 @@ body {
     clip-path: polygon(0 0, 100% 0, calc(100% - 22px) 100%, 0 100%);
   }
   .brand-logo img {
-    height: 38px;
+    height: 48px;
+    width: 48px;
   }
   .hero {
     height: calc(100svh - 66px);
@@ -2966,5 +2973,180 @@ body {
   .marquee-track .cat-card {
     flex: 0 0 220px;
     width: 220px;
+  }
+}
+
+/* ==========================================================================
+   Final Mobile View Polish & Performance Fixes
+   ========================================================================== */
+@media (max-width: 920px) {
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 120;
+    background: var(--white);
+  }
+  .nav-links {
+    z-index: 115;
+    border-top: 1px solid var(--line);
+  }
+  .section-tint {
+    backdrop-filter: none;
+    background-color: rgba(233, 246, 249, 0.90);
+  }
+  .newsletter-bar,
+  .site-footer {
+    backdrop-filter: none;
+    background: rgba(255, 255, 255, 0.96);
+  }
+}
+
+@media (max-width: 600px) {
+  .script-label,
+  .hero-script {
+    font-size: 0.68rem;
+    letter-spacing: 0.11em;
+    padding: 5px 12px;
+    margin-bottom: 12px;
+  }
+
+  .hero {
+    height: calc(100svh - 66px);
+    min-height: 440px;
+    max-height: 680px;
+  }
+
+  .hero-content {
+    padding: 40px 16px;
+  }
+
+  .hero-title {
+    font-size: clamp(2rem, 9vw, 2.75rem);
+    margin-bottom: 22px;
+    line-height: 1.08;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+    max-width: 280px;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+    padding: 13px 20px;
+  }
+
+  .hero-slide img {
+    object-position: center 20%;
+  }
+
+  .marquee-wrap {
+    padding: 8px 0 12px;
+  }
+
+  .marquee-track {
+    gap: 12px;
+    animation-duration: 22s;
+  }
+
+  .marquee-track .cat-card {
+    flex: 0 0 185px;
+    width: 185px;
+  }
+
+  .cat-thumb {
+    border-radius: 16px;
+    border-width: 3px;
+    margin-bottom: 8px;
+  }
+
+  .cat-title {
+    font-size: 0.94rem;
+  }
+
+  .coverflow-wrap {
+    height: 330px;
+  }
+
+  .coverflow-card {
+    width: min(240px, 74vw);
+    height: 295px;
+  }
+
+  .coverflow-card.pos--1 {
+    transform: translateX(-96px) scale(0.84);
+  }
+
+  .coverflow-card.pos-1 {
+    transform: translateX(96px) scale(0.84);
+  }
+
+  .coverflow-info {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .tour-grid-3,
+  .tour-grid {
+    gap: 16px;
+  }
+
+  .tour-body {
+    padding: 16px;
+  }
+
+  .tour-foot .btn {
+    min-height: 40px;
+  }
+
+  .cta-strip {
+    padding: 28px 20px;
+    text-align: center;
+    justify-content: center;
+  }
+
+  .cta-strip .btn {
+    width: 100%;
+  }
+
+  .gallery-mosaic {
+    gap: 10px;
+  }
+
+  .gallery-col {
+    gap: 10px;
+  }
+
+  .footer-grid {
+    gap: 28px;
+    padding-bottom: 36px;
+  }
+
+  .site-footer {
+    padding-top: 44px;
+  }
+
+  .itinerary-row {
+    padding: 14px 16px;
+  }
+}
+
+@media (max-width: 400px) {
+  .stat-ring {
+    width: 136px;
+    height: 136px;
+  }
+  .stat-num {
+    font-size: 1.55rem;
+  }
+  .brand-logo img {
+    height: 44px;
+    width: 44px;
+  }
+  .marquee-track .cat-card {
+    flex: 0 0 164px;
+    width: 164px;
   }
 }
