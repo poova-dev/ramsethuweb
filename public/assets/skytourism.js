@@ -390,7 +390,7 @@
       );
       showToast(`Thanks ${name}! Opening WhatsApp...`);
       setTimeout(() => {
-        window.open(`https://wa.me/919444377980?text=${text}`, "_blank", "noopener");
+        window.open(`https://wa.me/94701115556?text=${text}`, "_blank", "noopener");
       }, 500);
     });
   }
@@ -413,7 +413,7 @@
       );
       showToast(`Booking request ready for ${name}! Opening WhatsApp...`);
       setTimeout(() => {
-        window.open(`https://wa.me/919444377980?text=${text}`, "_blank", "noopener");
+        window.open(`https://wa.me/94701115556?text=${text}`, "_blank", "noopener");
       }, 500);
     });
   }
