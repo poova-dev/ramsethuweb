@@ -263,14 +263,16 @@
     const phone = document.getElementById("bookPhone")?.value.trim() || "";
     const tour = bookTourInput?.value || "Tour Package";
     const guests = document.getElementById("bookGuests")?.value || "2";
+    const duration = bookDurationInput?.value?.trim() || "";
+    const durationText = duration ? ` (${duration})` : "";
     const msg = encodeURIComponent(
-      `Hi RAMASETU.LK / Sky Tourism! I'm ${name}. I'd like to enquire about "${tour}" for ${guests} guests. Phone: ${phone}`
+      `Hi RAMASETU.LK / Sky Tourism! I'm ${name}. I'd like to enquire about "${tour}"${durationText} for ${guests} guests. Phone: ${phone}`
     );
+    const waUrl = `https://wa.me/94701115556?text=${msg}`;
     closeBooking();
     showToast(`Thank you, ${name}! Opening WhatsApp enquiry...`);
-    setTimeout(() => {
-      window.open(`https://wa.me/94701115556?text=${msg}`, "_blank", "noopener");
-    }, 550);
+    const popup = window.open(waUrl, "_blank", "noopener");
+    if (!popup) window.location.href = waUrl;
   });
 
   // Gallery Lightbox
@@ -388,10 +390,10 @@
       const text = encodeURIComponent(
         `Hi Ram Setu / SkyTourism! Name: ${name}, Phone: ${phone}, Email: ${email}, Subject: ${subject}. Message: ${msg}`
       );
+      const waUrl = `https://wa.me/94701115556?text=${text}`;
       showToast(`Thanks ${name}! Opening WhatsApp...`);
-      setTimeout(() => {
-        window.open(`https://wa.me/94701115556?text=${text}`, "_blank", "noopener");
-      }, 500);
+      const popup = window.open(waUrl, "_blank", "noopener");
+      if (!popup) window.location.href = waUrl;
     });
   }
 
@@ -407,14 +409,15 @@
       const date = document.getElementById("tbDate")?.value || "";
       const adults = document.getElementById("tbAdults")?.value || "2";
       const children = document.getElementById("tbChildren")?.value || "0";
+      const departure = document.getElementById("tbDeparture")?.value.trim() || "";
       const notes = document.getElementById("tbNotes")?.value.trim() || "";
       const text = encodeURIComponent(
-        `Hi Ram Setu / SkyTourism! Tour Booking Request:\nName: ${name}\nPhone: ${phone}\nEmail: ${email}\nPackage: ${pkg}\nTravel Date: ${date}\nAdults: ${adults}, Children: ${children}\nNotes: ${notes}`
+        `Hi Ram Setu / SkyTourism! Tour Booking Request:\nName: ${name}\nPhone: ${phone}\nEmail: ${email}\nPackage: ${pkg}\nTravel Date: ${date}\nDeparture City: ${departure}\nAdults: ${adults}, Children: ${children}\nNotes: ${notes}`
       );
+      const waUrl = `https://wa.me/94701115556?text=${text}`;
       showToast(`Booking request ready for ${name}! Opening WhatsApp...`);
-      setTimeout(() => {
-        window.open(`https://wa.me/94701115556?text=${text}`, "_blank", "noopener");
-      }, 500);
+      const popup = window.open(waUrl, "_blank", "noopener");
+      if (!popup) window.location.href = waUrl;
     });
   }
 })();
