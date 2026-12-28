@@ -40,11 +40,12 @@ html {
 
 body {
   margin: 0;
+  padding-top: 78px;
   font-family: var(--font-sans);
   color: var(--text);
   background: var(--white);
   line-height: 1.6;
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -288,11 +289,14 @@ textarea {
 }
 
 .site-header {
-  position: sticky;
+  position: fixed;
   top: 0;
-  z-index: 100;
+  left: 0;
+  right: 0;
+  width: 100%;
+  z-index: 1000;
   background: var(--white);
-  box-shadow: 0 6px 24px rgba(17, 61, 72, 0.06);
+  box-shadow: 0 6px 24px rgba(17, 61, 72, 0.08);
 }
 
 .navbar {
@@ -2111,6 +2115,9 @@ body {
 }
 
 @media (max-width: 920px) {
+  body {
+    padding-top: 72px;
+  }
   .topbar {
     display: none;
   }
@@ -2245,6 +2252,9 @@ body {
   }
   .navbar {
     height: 66px;
+  }
+  body {
+    padding-top: 66px;
   }
   .nav-links {
     top: 66px;
